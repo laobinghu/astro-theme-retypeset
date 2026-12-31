@@ -17,10 +17,10 @@
 #twikoo .tk-main .tk-avatar-img {
   --at-apply: 'h-7.7 w-7.7 lg:(h-9.2 w-9.2)'
 }
-#twikoo .el-input__count,
+#twikoo .tk-input__count,
 #twikoo .tk-submit-action-icon.__markdown,
-#twikoo .tk-action-link:has(svg path[d*="256 32C114.6 32 0 125.1"]) .tk-action-count,
-#twikoo .tk-icon.__comments:has(svg path[d^="M440.65 12.57"]),
+#twikoo .tk-action-link:last-child .tk-action-count,
+#twikoo .tk-comments-actions .tk-icon.__comments:has(svg path[d^="M65.9 228.5"]),
 #twikoo .tk-extras,
 #twikoo .tk-footer {
   --at-apply: 'hidden'
@@ -30,26 +30,26 @@
 #twikoo .tk-meta-input {
   --at-apply: 'border border-secondary/25 rounded'
 }
-#twikoo .tk-meta-input .el-input + .el-input {
+#twikoo .tk-meta-input .tk-input + .tk-input {
   --at-apply: 'ml-0 mt-0'
 }
 #twikoo .tk-meta-input > * {
   --at-apply: 'border-none bg-transparent'
 }
-#twikoo .el-input-group__prepend {
+#twikoo .tk-input-group__prepend {
   --at-apply: 'border-none bg-transparent px-3 text-3 c-secondary'
 }
-#twikoo .el-input:has(input[name="mail"]) .el-input-group__prepend,
-#twikoo.el-input:has(input[name="link"]) .el-input-group__prepend {
+#twikoo .tk-input:has(input[name="mail"]) .tk-input-group__prepend,
+#twikoo .tk-input:has(input[name="link"]) .tk-input-group__prepend {
   --at-apply: 'lg:pl-0'
 }
-#twikoo .el-input__inner {
+#twikoo .tk-input:not(.tk-textarea) .tk-input__inner {
   --at-apply: 'my-0.5 border-none p-0 text-3'
 }
-#twikoo .el-input__inner::placeholder {
+#twikoo .tk-input:not(.tk-textarea) .tk-input__inner::placeholder {
   --at-apply: 'c-secondary/25'
 }
-#twikoo .el-textarea__inner {
+#twikoo .tk-textarea__inner {
   --at-apply: 'border-secondary/25 py-2 leading-6'
 }
 #twikoo .OwO-body {
@@ -71,16 +71,16 @@
 #twikoo .tk-send span {
   --at-apply: 'c-background'
 }
-#twikoo .el-button--primary {
---at-apply: 'border-none'
+#twikoo .tk-button--primary {
+  --at-apply: 'border-none'
 }
 
 /* Margins */
-#twikoo .el-loading-spinner svg {
+#twikoo .tk-loading-spinner svg {
   --at-apply: 'mx-auto'
 }
-#twikoo .el-loading-spinner .path {
-  --at-apply: 'stroke-note'
+#twikoo .tk-loading-spinner__circle {
+  --at-apply: 'c-note'
 }
 #twikoo .tk-submit.tk-fade-in {
   --at-apply: 'mt-6'

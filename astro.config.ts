@@ -1,4 +1,5 @@
 import process from 'node:process'
+import { fileURLToPath } from 'node:url'
 import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
@@ -19,6 +20,29 @@ import { rehypeImageProcessor } from './src/plugins/rehype-image-processor.mjs'
 import { remarkContainerDirectives } from './src/plugins/remark-container-directives.mjs'
 import { remarkLeafDirectives } from './src/plugins/remark-leaf-directives.mjs'
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
+
+// Twikoo 2.x loads these locale shards by their original file names at runtime.
+const twikooLocaleAssetPattern = /(?:^|\/)(?:twikoo\/dist\/locales\/)?(ja-JP|ko-KR|zh-TW)(?:\.js)?$/
+const twikooDist = fileURLToPath(new URL('./node_modules/twikoo/dist', import.meta.url))
+const astroAssetOutput = {
+  assetFileNames(assetInfo: { names?: string[] }) {
+    const locale = (assetInfo.names ?? [])
+      .map(name => name.replaceAll('\\', '/'))
+      .find(name => twikooLocaleAssetPattern.test(name))
+      ?.match(twikooLocaleAssetPattern)?.[1]
+    if (locale) {
+      return `_astro/locales/${locale}.js`
+    }
+
+    // Keep Astro's default asset naming for everything else.
+    const name = assetInfo.names?.[0] ?? ''
+    if (name.includes('@_@')) {
+      const [sanitizedName] = name.split('@_@')
+      return `_astro/${sanitizedName}.[hash][extname]`
+    }
+    return '_astro/[name].[hash][extname]'
+  },
+}
 
 const site = process.env.SITE_URL || process.env.PUBLIC_SITE_URL || themeConfig.site.url
 const imageConfig = {
@@ -96,6 +120,17 @@ export default defineConfig({
     },
   },
   vite: {
+    resolve: {
+      // Twikoo 2.x only exports the package root; the theme imports dist assets directly.
+      alias: {
+        'twikoo/dist': twikooDist,
+      },
+    },
+    environments: {
+      client: { build: { rolldownOptions: { output: astroAssetOutput } } },
+      prerender: { build: { rolldownOptions: { output: astroAssetOutput } } },
+      ssr: { build: { rolldownOptions: { output: astroAssetOutput } } },
+    },
     plugins: [
       {
         name: 'prefix-font-urls-with-base',

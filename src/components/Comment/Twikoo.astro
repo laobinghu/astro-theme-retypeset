@@ -1,10 +1,17 @@
 ---
+import jaJPURL from 'twikoo/dist/locales/ja-JP.js?url'
+import koKRURL from 'twikoo/dist/locales/ko-KR.js?url'
+import zhTWURL from 'twikoo/dist/locales/zh-TW.js?url'
 import twikooCSS from 'twikoo/dist/twikoo.css?url'
 import twikooJS from 'twikoo/dist/twikoo.nocss.js?url' // Using twikoo.min.js causes CSS loading failure after page switching
 import { allLocales, base, defaultLocale, themeConfig } from '@/config'
 import { twikooLocaleMap } from '@/i18n/config'
 
 const { envId = '' } = themeConfig.comment.twikoo ?? {}
+
+// Twikoo 2.x loads non-built-in locales from `<script directory>/locales/<lang>.js`.
+// Import the shards so Vite emits them, then derive the base URL Twikoo expects.
+const twikooLocaleBaseURL = [jaJPURL, koKRURL, zhTWURL][0].replace(/\/locales\/[^/?#]+(?:[?#].*)?$/, '')
 
 // Remove locale prefix from path
 const currentPath = Astro.url.pathname
@@ -23,6 +30,7 @@ const twikooConfig = {
   path: twikooPath,
   lang: twikooLocaleMap[lang],
   twikooCSS,
+  twikooLocaleBaseURL,
 }
 ---
 
@@ -32,12 +40,13 @@ const twikooConfig = {
   class="no-heti mt-16"
   data-config={JSON.stringify(twikooConfig)}
 >
-  <div id="twikoo" />
+  <div id="twikoo-mount" />
 </div>
 
 <!-- Twikoo Script >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> -->
 <script
   is:inline
+  type="module"
   src={twikooJS}
 ></script>
 
@@ -55,14 +64,15 @@ function setupTwikoo() {
 
   try {
     const config = JSON.parse(twikooWrapper.dataset.config)
-    const { envId, path, lang } = config
+    const { envId, path, lang, twikooLocaleBaseURL } = config
 
     twikoo.init({
       envId,
-      el: '#twikoo',
+      el: '#twikoo-mount',
       // region: 'ap-shanghai', // Specify for Tencent Cloud, omit for Vercel
       path,
       lang,
+      localeBaseUrl: twikooLocaleBaseURL,
     })
   }
   catch (error) {
