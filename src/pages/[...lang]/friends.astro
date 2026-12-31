@@ -83,73 +83,103 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
       </div>
     )}
 
-    <details class="friends-myinfo">
+    <details class="friends-myinfo" open>
       <summary>
-        <span>
+        <span class="friends-panel-copy">
+          <span class="friends-panel-mark" aria-hidden="true"></span>
           <strong>{friendsCopy.myInfo}</strong>
         </span>
-
+        <span class="friends-panel-toggle" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5.5 7.75 4.5 4.5 4.5-4.5"></path>
+          </svg>
+        </span>
       </summary>
-      <div class="friends-myinfo-card">
-        <div class="friends-myinfo-avatar">
-          <img src={themeConfig.site.avatar} alt={themeConfig.site.title} loading="lazy" />
-        </div>
-        <div class="friends-myinfo-body">
-          <div class="friends-myinfo-name">{themeConfig.site.title}</div>
-          <a href={themeConfig.site.url} target="_blank" rel="noopener noreferrer" class="friends-myinfo-url">{themeConfig.site.url}</a>
-          <p class="friends-myinfo-desc">{themeConfig.site.description}</p>
-          <div class="friends-myinfo-icon">
-            <span>图标：</span>
-            <img src={themeConfig.site.favicon} alt="icon" width="24" height="24" />
+      <div class="friends-myinfo-card no-heti">
+        <div class="friends-myinfo-profile">
+          <div class="friends-myinfo-avatar">
+            <img src={themeConfig.site.avatar} alt={themeConfig.site.title} loading="lazy" />
+            <span class="friends-myinfo-favicon" title={friendsCopy.iconLabel}>
+              <img src={themeConfig.site.favicon} alt={friendsCopy.iconLabel} width="18" height="18" loading="lazy" />
+            </span>
+          </div>
+          <div class="friends-myinfo-body">
+            <div class="friends-myinfo-name">{themeConfig.site.title}</div>
+            <p class="friends-myinfo-desc">{themeConfig.site.description}</p>
           </div>
         </div>
+        <a href={themeConfig.site.url} target="_blank" rel="noopener noreferrer" class="friends-myinfo-url no-heti">
+          <span class="friends-myinfo-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M8.5 11.5 11.5 8.5M7.4 9.5l-2 2a2.8 2.8 0 0 0 4 4l2-2M12.6 10.5l2-2a2.8 2.8 0 0 0-4-4l-2 2"></path>
+            </svg>
+          </span>
+          <span class="friends-myinfo-url-text">{themeConfig.site.url}</span>
+          <span class="friends-myinfo-link-arrow" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 14 14 6M8 6h6v6"></path>
+            </svg>
+          </span>
+        </a>
       </div>
     </details>
 
     <details class="friends-application">
       <summary>
-        <span>
+        <span class="friends-panel-copy">
+          <span class="friends-panel-mark" aria-hidden="true"></span>
           <strong>{friendsCopy.applicationTitle}</strong>
           <small>{friendsCopy.applicationDescription}</small>
         </span>
-
+        <span class="friends-panel-toggle" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5.5 7.75 4.5 4.5 4.5-4.5"></path>
+          </svg>
+        </span>
       </summary>
       <form class="friends-form" id="friend-application-form" novalidate>
         <label>
-          <span>{friendsCopy.nameLabel}</span>
-          <input name="name" type="text" required maxlength="80" placeholder={friendsCopy.namePlaceholder} />
-          <small class="field-error" data-error="name"></small>
+          <span>{friendsCopy.nameLabel}<span class="friends-required" aria-hidden="true">*</span></span>
+          <input name="name" type="text" required maxlength="80" placeholder={friendsCopy.namePlaceholder} aria-describedby="friend-name-error" />
+          <small id="friend-name-error" class="field-error" data-error="name" aria-live="polite"></small>
         </label>
         <label>
-          <span>{friendsCopy.urlLabel}</span>
-          <input name="url" type="url" required placeholder={friendsCopy.urlPlaceholder} />
-          <small class="field-error" data-error="url"></small>
+          <span>{friendsCopy.urlLabel}<span class="friends-required" aria-hidden="true">*</span></span>
+          <input name="url" type="url" required placeholder={friendsCopy.urlPlaceholder} aria-describedby="friend-url-error" />
+          <small id="friend-url-error" class="field-error" data-error="url" aria-live="polite"></small>
         </label>
         <label>
           <span>{friendsCopy.avatarLabel}</span>
-          <input name="avatar" type="url" placeholder={friendsCopy.avatarPlaceholder} />
-          <small class="field-error" data-error="avatar"></small>
+          <input name="avatar" type="url" placeholder={friendsCopy.avatarPlaceholder} aria-describedby="friend-avatar-error" />
+          <small id="friend-avatar-error" class="field-error" data-error="avatar" aria-live="polite"></small>
         </label>
         <label>
           <span>{friendsCopy.iconLabel}</span>
-          <input name="icon" type="url" placeholder={friendsCopy.iconPlaceholder} />
-          <small class="field-error" data-error="icon"></small>
+          <input name="icon" type="url" placeholder={friendsCopy.iconPlaceholder} aria-describedby="friend-icon-error" />
+          <small id="friend-icon-error" class="field-error" data-error="icon" aria-live="polite"></small>
         </label>
         <label class="friends-form-wide">
-          <span>{friendsCopy.emailLabel}</span>
-          <input name="email" type="email" required placeholder={friendsCopy.emailPlaceholder} />
-          <small class="field-error" data-error="email"></small>
+          <span>{friendsCopy.emailLabel}<span class="friends-required" aria-hidden="true">*</span></span>
+          <input name="email" type="email" required placeholder={friendsCopy.emailPlaceholder} aria-describedby="friend-email-error" />
+          <small id="friend-email-error" class="field-error" data-error="email" aria-live="polite"></small>
         </label>
         <label class="friends-form-wide">
-          <span>{friendsCopy.descriptionLabel}</span>
-          <textarea name="description" required maxlength="120" rows="3" placeholder={friendsCopy.descriptionPlaceholder}></textarea>
-          <small class="field-error" data-error="description"></small>
+          <span class="friends-field-heading">
+            <span>{friendsCopy.descriptionLabel}<span class="friends-required" aria-hidden="true">*</span></span>
+            <small class="friends-form-hint">{friendsCopy.copyHint}</small>
+          </span>
+          <textarea name="description" required maxlength="120" rows="3" placeholder={friendsCopy.descriptionPlaceholder} aria-describedby="friend-description-error"></textarea>
+          <small id="friend-description-error" class="field-error" data-error="description" aria-live="polite"></small>
         </label>
         <div class="friends-form-actions friends-form-wide">
-          <button type="submit" class="friends-form-submit">{friendsCopy.submitButton}</button>
           <span class="submit-status" role="status" aria-live="polite"></span>
+          <button type="submit" class="friends-form-submit">
+            <span class="friends-form-submit-label">{friendsCopy.submitButton}</span>
+            <svg class="friends-form-submit-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"></path>
+            </svg>
+          </button>
         </div>
-        <p class="friends-form-hint friends-form-wide">{friendsCopy.copyHint}</p>
       </form>
     </details>
 
@@ -295,6 +325,7 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
 
   if (form instanceof HTMLFormElement) {
     const submitBtn = form.querySelector('.friends-form-submit')
+    const submitLabel = form.querySelector('.friends-form-submit-label')
     const status = form.querySelector('.submit-status')
 
     const errors = {
@@ -312,6 +343,9 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
           error.textContent = ''
         }
       })
+      form.querySelectorAll('[aria-invalid]').forEach((field) => {
+        field.removeAttribute('aria-invalid')
+      })
     }
 
     const setError = (field, message) => {
@@ -319,11 +353,21 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
       if (el instanceof HTMLElement) {
         el.textContent = message
       }
+      const control = form.querySelector(`[name="${field}"]`)
+      if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) {
+        control.setAttribute('aria-invalid', 'true')
+      }
     }
 
-    const setStatus = (msg) => {
+    const setStatus = (msg, state = '') => {
       if (status instanceof HTMLElement) {
         status.textContent = msg
+        if (msg && state) {
+          status.dataset.state = state
+        }
+        else {
+          delete status.dataset.state
+        }
       }
     }
 
@@ -372,7 +416,11 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
         setError('email', friendsCopy.emailError)
         hasError = true
       }
-      if (!description || description.length > 120) {
+      if (!description) {
+        setError('description', friendsCopy.requiredError)
+        hasError = true
+      }
+      else if (description.length > 120) {
         setError('description', friendsCopy.descriptionError)
         hasError = true
       }
@@ -382,7 +430,9 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
       }
 
       if (submitBtn instanceof HTMLButtonElement) {
-        submitBtn.textContent = friendsCopy.submittingButton
+        if (submitLabel instanceof HTMLElement) {
+          submitLabel.textContent = friendsCopy.submittingButton
+        }
         submitBtn.disabled = true
       }
 
@@ -395,7 +445,7 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
         })
 
         if (res.ok) {
-          setStatus(friendsCopy.submitSuccess)
+          setStatus(friendsCopy.submitSuccess, 'success')
           form.reset()
           return
         }
@@ -419,18 +469,20 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
 
         try {
           await navigator.clipboard.writeText(text)
-          setStatus(friendsCopy.copySuccess)
+          setStatus(friendsCopy.copySuccess, 'success')
           if (commentTarget instanceof HTMLElement) {
             commentTarget.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }
         }
         catch {
-          setStatus(friendsCopy.submitFailure)
+          setStatus(friendsCopy.submitFailure, 'error')
         }
       }
       finally {
         if (submitBtn instanceof HTMLButtonElement) {
-          submitBtn.textContent = friendsCopy.submitButton
+          if (submitLabel instanceof HTMLElement) {
+            submitLabel.textContent = friendsCopy.submitButton
+          }
           submitBtn.disabled = false
         }
       }
@@ -582,9 +634,8 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
     color: var(--secondary);
   }
 
-  .friends-application,
   .friends-comment {
-    margin-top: 3rem;
+    margin-top: 3.25rem;
   }
 
   .friends-comment h2 {
@@ -601,258 +652,498 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
     line-height: 1.6;
   }
 
-  .friends-myinfo {
-    margin-bottom: 1rem;
-    overflow: hidden;
-    border: 1px solid oklch(var(--un-preset-theme-colors-primary) / 0.25);
-    border-radius: 0.5rem;
-    background: oklch(var(--un-preset-theme-colors-background));
-  }
-
-  .friends-myinfo summary {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.125rem;
-    cursor: pointer;
-    color: var(--primary);
-    list-style: none;
-  }
-
-  .friends-myinfo > summary { list-style: none !important; }
-  .friends-myinfo > summary::marker { content: none; }
-  .friends-myinfo summary::-webkit-details-marker { display: none; }
-  .friends-myinfo > summary::before {
-    display: none !important;
-    content: none !important;
-  }
-
-  .friends-myinfo summary strong {
-    display: block;
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-
-  .friends-myinfo summary:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: -4px;
-  }
-
-  .friends-myinfo-card {
-    display: flex;
-    gap: 1rem;
-    padding: 1rem 1.125rem;
-    border-top: 1px solid oklch(var(--un-preset-theme-colors-primary) / 0.25);
-  }
-
-  .friends-myinfo-avatar {
-    flex: 0 0 auto;
-  }
-
-  .friends-myinfo-avatar img {
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid oklch(var(--un-preset-theme-colors-primary) / 0.15);
-  }
-
-  .friends-myinfo-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    min-width: 0;
-  }
-
-  .friends-myinfo-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--primary);
-  }
-
-  .friends-myinfo-url {
-    font-size: 0.825rem;
-    color: var(--primary);
-    word-break: break-all;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-color: oklch(var(--un-preset-theme-colors-primary) / 0.3);
-  }
-
-  .friends-myinfo-url:hover {
-    text-decoration-color: var(--primary);
-  }
-
-  .friends-myinfo-desc {
+  .friends-myinfo,
+  .friends-application {
+    --friends-border: oklch(var(--un-preset-theme-colors-secondary) / 0.22);
     margin: 0;
-    font-size: 0.875rem;
-    color: var(--secondary);
-    line-height: 1.5;
+    overflow: hidden;
+    border: 1px solid var(--friends-border);
+    border-radius: 0.25rem;
+    background: oklch(var(--un-preset-theme-colors-secondary) / 0.045);
+    transition: border-color 180ms ease;
   }
 
-  .friends-myinfo-icon {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.825rem;
-    color: var(--secondary);
-  }
-
-  .friends-myinfo-icon img {
-    display: block;
+  .friends-myinfo[open],
+  .friends-application[open] {
+    border-color: oklch(var(--un-preset-theme-colors-secondary) / 0.38);
   }
 
   .friends-application {
-    overflow: hidden;
-    border: 1px solid oklch(var(--un-preset-theme-colors-primary) / 0.25);
-    border-radius: 0.5rem;
-    background: oklch(var(--un-preset-theme-colors-background));
+    --friends-error: #b42318;
+    margin-top: 0.75rem;
   }
 
+  :global(html.dark) .friends-application {
+    --friends-error: #ffb4ab;
+  }
+
+  .friends-myinfo summary,
   .friends-application summary {
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.125rem;
-    cursor: pointer;
+    width: 100%;
+    margin: 0;
+    padding: 0.95rem 1.1rem 0.95rem 1.125rem;
     color: var(--primary);
+    cursor: pointer;
     list-style: none;
   }
 
-  .friends-application > summary { list-style: none !important; }
+  .friends-myinfo > summary,
+  .friends-application > summary {
+    list-style: none !important;
+  }
+
+  .friends-myinfo > summary::marker,
   .friends-application > summary::marker { content: none; }
+  .friends-myinfo summary::-webkit-details-marker,
   .friends-application summary::-webkit-details-marker { display: none; }
+  .friends-myinfo > summary::before,
   .friends-application > summary::before {
     display: none !important;
     content: none !important;
   }
 
-  .friends-application summary strong,
-  .friends-application summary small { display: block; }
-
-  .friends-application summary strong {
-    font-size: 1.125rem;
-    font-weight: 700;
+  .friends-myinfo summary:focus-visible,
+  .friends-application summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -3px;
   }
 
-  .friends-application summary small {
-    margin-top: 0.35rem;
+  .friends-panel-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .friends-panel-mark {
+    display: block;
+    width: 1.35rem;
+    height: 1px;
+    margin-bottom: 0.5rem;
+    background: oklch(var(--un-preset-theme-colors-secondary) / 0.45);
+  }
+
+  .friends-panel-copy strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+  }
+
+  .friends-panel-copy small {
+    display: block;
+    margin-top: 0.3rem;
     color: var(--secondary);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
     line-height: 1.6;
   }
 
-  .application-toggle {
+  .friends-panel-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: -0.1rem;
+    color: var(--secondary);
+    transition: color 180ms ease;
+  }
+
+  .friends-panel-toggle svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 220ms ease;
+  }
+
+  .friends-myinfo summary:hover .friends-panel-toggle,
+  .friends-application summary:hover .friends-panel-toggle,
+  .friends-myinfo[open] > summary .friends-panel-toggle,
+  .friends-application[open] > summary .friends-panel-toggle {
+    color: var(--primary);
+  }
+
+  .friends-myinfo[open] > summary .friends-panel-toggle svg,
+  .friends-application[open] > summary .friends-panel-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .friends-myinfo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.125rem 1.125rem;
+    border-top: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.15);
+  }
+
+  .friends-myinfo-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .friends-myinfo-avatar {
+    position: relative;
+    flex: 0 0 auto;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .friends-myinfo-avatar > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.3);
+    border-radius: 50%;
+    background: oklch(var(--un-preset-theme-colors-secondary) / 0.05);
+    object-fit: cover;
+  }
+
+  .friends-myinfo-favicon {
     position: absolute;
-    right: 0.75rem;
-    top: 50%;
-    width: 0.875rem;
-    height: 0.875rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg) translateY(-50%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    right: -0.18rem;
+    bottom: -0.1rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0.18rem;
+    border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.28);
+    border-radius: 0.375rem;
+    background: oklch(var(--un-preset-theme-colors-background));
   }
 
-  .friends-myinfo[open] .application-toggle,
-  .friends-application[open] .application-toggle {
-    transform: rotate(225deg) translateY(-50%);
+  .friends-myinfo-favicon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0.2rem;
+    object-fit: contain;
   }
 
-  .friends-application summary:focus-visible,
-  .friends-myinfo summary:focus-visible {
+  .friends-myinfo-body { min-width: 0; }
+
+  .friends-myinfo-name {
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  .friends-myinfo-desc {
+    margin: 0.25rem 0 0;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .friends-myinfo-url {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding-top: 0.8rem;
+    border-top: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.15);
+    color: var(--secondary) !important;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none !important;
+    transition: color 180ms ease;
+  }
+
+  .friends-myinfo-url:hover {
+    color: var(--primary) !important;
+  }
+
+  .friends-myinfo-url:focus-visible {
     outline: 2px solid var(--primary);
-    outline-offset: -4px;
+    outline-offset: 3px;
   }
 
-  .friends-application summary:hover .application-toggle,
-  .friends-myinfo summary:hover .application-toggle {
-    border-color: var(--primary);
+  .friends-myinfo-link-icon,
+  .friends-myinfo-link-arrow {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .friends-myinfo-link-icon svg,
+  .friends-myinfo-link-arrow svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .friends-myinfo-url-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: oklch(var(--un-preset-theme-colors-secondary) / 0.35);
+    transition: text-decoration-color 180ms ease;
+  }
+
+  .friends-myinfo-url:hover .friends-myinfo-url-text {
+    text-decoration-color: oklch(var(--un-preset-theme-colors-primary) / 0.65);
+  }
+
+  .friends-myinfo-link-arrow {
+    opacity: 0.55;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .friends-myinfo-url:hover .friends-myinfo-link-arrow {
+    opacity: 1;
+    transform: translate(1px, -1px);
   }
 
   .friends-application .friends-form {
-    padding: 1rem 1.125rem 1.125rem;
-    border-top: 1px solid oklch(var(--un-preset-theme-colors-primary) / 0.25);
+    padding: 1.05rem 1.125rem 1.125rem;
+    border-top: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.15);
   }
 
   .friends-form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.125rem 1rem;
+    gap: 0.95rem 1rem;
   }
 
   .friends-form label {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.45rem;
     min-width: 0;
-    font-size: 0.875rem;
     color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .friends-required {
+    margin-left: 0.2em;
+    color: var(--primary);
+    font-weight: 500;
+    opacity: 0.45;
+  }
+
+  .friends-field-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .friends-form-hint {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: right;
   }
 
   .friends-form input,
   .friends-form textarea {
     width: 100%;
     min-width: 0;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid oklch(var(--un-preset-theme-colors-primary) / 0.25);
+    padding: 0.6rem 0.75rem;
+    border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.25);
     border-radius: 0.25rem;
-    background: oklch(var(--un-preset-theme-colors-background));
+    background-color: oklch(var(--un-preset-theme-colors-background));
     color: var(--primary);
     font: inherit;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.55;
     transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
-  .friends-form textarea { resize: vertical; }
+  .friends-form textarea {
+    min-height: 6rem;
+    resize: vertical;
+  }
+
   .friends-form input::placeholder,
-  .friends-form textarea::placeholder { color: var(--secondary); opacity: 0.72; }
+  .friends-form textarea::placeholder {
+    color: var(--secondary);
+    opacity: 0.6;
+  }
+
   .friends-form input:hover,
-  .friends-form textarea:hover { border-color: oklch(var(--un-preset-theme-colors-primary) / 0.5); }
+  .friends-form textarea:hover {
+    border-color: oklch(var(--un-preset-theme-colors-secondary) / 0.5);
+  }
+
   .friends-form input:focus-visible,
   .friends-form textarea:focus-visible {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 2px oklch(var(--un-preset-theme-colors-primary) / 0.16);
+    box-shadow: 0 0 0 2px oklch(var(--un-preset-theme-colors-primary) / 0.12);
   }
+
+  .friends-form input[aria-invalid="true"],
+  .friends-form textarea[aria-invalid="true"] {
+    border-color: var(--friends-error);
+  }
+
   .friends-form-wide { grid-column: 1 / -1; }
-  .field-error { min-height: 1.1em; color: #b42318; }
-  .friends-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; flex-wrap: wrap; }
+
+  .field-error {
+    display: block;
+    min-height: 1.05rem;
+    margin-top: -0.05rem;
+    color: var(--friends-error);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .friends-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-top: 0.1rem;
+  }
+
+  .submit-status {
+    flex: 1 1 11rem;
+    min-width: 0;
+    color: var(--secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .submit-status:empty { display: none; }
+  .submit-status[data-state="success"] { color: var(--primary); }
+  .submit-status[data-state="error"] { color: var(--friends-error); }
+
   .friends-form .friends-form-submit {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     min-height: 2.5rem;
-    padding: 0.65rem 1rem;
-    border: 1px solid #2b2b2b !important;
+    margin-left: auto;
+    padding: 0.6rem 1.15rem;
+    border: 1px solid oklch(var(--un-preset-theme-colors-primary)) !important;
     border-radius: 0.25rem;
-    background: #2b2b2b !important;
-    color: #fff !important;
+    background: oklch(var(--un-preset-theme-colors-primary)) !important;
+    color: oklch(var(--un-preset-theme-colors-background)) !important;
     cursor: pointer;
     font: inherit;
+    font-size: 0.875rem;
     font-weight: 600;
-    transition: opacity 180ms ease, background-color 180ms ease;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    transition: filter 180ms ease, opacity 180ms ease;
   }
-  .friends-form .friends-form-submit:hover:not(:disabled) { background: #4a4a4a !important; }
-  .friends-form .friends-form-submit:disabled { cursor: wait; opacity: 0.7; }
-  .friends-form .friends-form-submit:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-  :global(html.dark) .friends-form .friends-form-submit {
-    border-color: #e7e2da !important;
-    background: #e7e2da !important;
-    color: #1b1b1e !important;
+
+  .friends-form .friends-form-submit:hover:not(:disabled) {
+    filter: brightness(1.1);
   }
-  :global(html.dark) .friends-form .friends-form-submit:hover:not(:disabled) { background: #fff !important; }
-  .copy-status { color: var(--secondary); font-size: 0.8125rem; }
-  .friends-form-hint { margin: -0.5rem 0 0; color: var(--secondary); font-size: 0.8125rem; text-align: right; }
+
+  .friends-form .friends-form-submit:active:not(:disabled) {
+    opacity: 0.88;
+  }
+
+  .friends-form .friends-form-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+    filter: none;
+  }
+
+  .friends-form .friends-form-submit:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .friends-form-submit-arrow {
+    width: 0.9rem;
+    height: 0.9rem;
+    transition: transform 180ms ease;
+  }
+
+  .friends-form .friends-form-submit:hover:not(:disabled) .friends-form-submit-arrow {
+    transform: translateX(1px);
+  }
+
   .online-meta { opacity: 0.7; }
   .data-source[data-source="online"] { opacity: 0.7; }
 
   @media (max-width: 640px) {
-    .friends-form { grid-template-columns: 1fr; }
+    .friends-myinfo summary,
+    .friends-application summary {
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .friends-panel-mark {
+      width: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .friends-panel-copy strong { font-size: 1rem; }
+    .friends-panel-copy small { font-size: 0.8125rem; line-height: 1.55; }
+
+    .friends-panel-toggle { margin-top: -0.15rem; }
+
+    .friends-myinfo-card {
+      gap: 0.8rem;
+      padding: 1rem;
+    }
+
+    .friends-myinfo-profile { gap: 0.85rem; }
+
+    .friends-myinfo-avatar {
+      width: 3.75rem;
+      height: 3.75rem;
+    }
+
+    .friends-myinfo-favicon {
+      width: 1.45rem;
+      height: 1.45rem;
+      padding: 0.16rem;
+      border-radius: 0.375rem;
+    }
+
+    .friends-myinfo-name { font-size: 0.9375rem; }
+    .friends-myinfo-desc { font-size: 0.8125rem; line-height: 1.6; }
+
+    .friends-myinfo-url {
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .friends-application .friends-form {
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      padding: 1rem;
+    }
+
     .friends-form-wide { grid-column: auto; }
-    .friends-form-actions { justify-content: flex-start; }
-    .friends-form-hint { text-align: left; }
+
+    .friends-field-heading {
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+    }
+
     .friends-board {
       grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem 1rem;
@@ -899,10 +1190,18 @@ const stickyColors = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#e9d5ff', '#f
 
   @media (prefers-reduced-motion: reduce) {
     :global(.friends-board .sticky-note),
-    .application-toggle,
+    .friends-myinfo,
+    .friends-application,
+    .friends-myinfo summary,
+    .friends-application summary,
+    .friends-panel-toggle,
+    .friends-panel-toggle svg,
+    .friends-myinfo-url,
+    .friends-myinfo-link-arrow,
     .friends-form input,
     .friends-form textarea,
-    .friends-form button {
+    .friends-form button,
+    .friends-form-submit-arrow {
       transition: none;
     }
   }
